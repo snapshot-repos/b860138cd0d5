@@ -1,0 +1,10 @@
+name: Semgrep
+on: push
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:1.171.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: semgrep scan --config p/default --severity ERROR --error
